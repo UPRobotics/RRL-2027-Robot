@@ -1,0 +1,45 @@
+cd ~/Desktop/Programming_stuff/Cplusplus/RRL-2026-Robot
+rm -rf build/robot_pkg install/robot_pkg
+colcon build --packages-select robot_pkg
+
+
+    source /opt/ros/humble/setup.bash
+colcon build --packages-select robot_pkg --symlink-install
+
+
+RUn this one per terminal
+
+cd ~/Desktop/Programming_stuff/Cplusplus/RRL-2026-Robot
+source install/setup.bash
+chmod +x run_robot.sh
+or
+
+cd ~/Desktop/Codigos/RRL-2026-Robot
+source install/setup.bash
+
+
+And the node to run
+ros2 run robot_pkg arm_node
+
+    
+For ACM permissions
+sudo usermod -a -G dialout $USER
+
+This one for the joystick inputs
+
+source /opt/ros/humble/setup.bash
+ros2 run joy joy_node
+
+sudo apt install libserial-dev
+
+final
+
+gst-launch-1.0 -v v4l2src device=/dev/video0 do-timestamp=true \
+  ! image/jpeg,width=1280,height=720,framerate=30/1 \
+  ! rtpjpegpay mtu=1200 \
+  ! udpsink host=192.168.0.70 port=5004 sync=false async=false
+
+  gst-launch-1.0 -v v4l2src device=/dev/video4 do-timestamp=true \
+  ! image/jpeg,width=1280,height=720,framerate=30/1 \
+  ! rtpjpegpay mtu=1200 \
+  ! udpsink host=192.168.0.70 port=5006 sync=false async=false
